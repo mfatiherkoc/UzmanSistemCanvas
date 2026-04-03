@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eğitimde Uzman Sistem Tasarım Kanvası</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f1117;
+  --paper: #f7f4ef;
+  --cream: #ede9e1;
+  --accent: #c84b31;
+  --green: #2d6a4f;
+  --gold: #e8a838;
+  --muted: #7a7060;
+  --border: #d6d0c4;
+  --s1: #c84b31; --s2: #d4762a; --s3: #2d6a4f; --s4: #2c5f8a; --s5: #6b3fa0;
+  --sh: 0 4px 24px rgba(15,17,23,.10);
+  --sh-lg: 0 12px 48px rgba(15,17,23,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+
+/* HEADER */
+header{background:var(--ink);color:var(--paper);padding:36px 40px 32px;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-40px;right:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(200,75,49,.22) 0%,transparent 70%);pointer-events:none}
+header::after{content:'';position:absolute;bottom:-60px;left:20%;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(45,106,79,.18) 0%,transparent 70%);pointer-events:none}
+.header-inner{max-width:980px;margin:0 auto;position:relative;z-index:1}
+.header-badge{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:2px;margin-bottom:14px}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,42px);font-weight:900;line-height:1.1;letter-spacing:-.5px;margin-bottom:10px}
+header h1 span{color:var(--gold)}
+.header-sub{font-size:14px;color:rgba(247,244,239,.6);font-weight:300}
+.header-sub strong{color:var(--gold);font-weight:500}
+
+/* CONTAINER */
+.container{max-width:980px;margin:0 auto;padding:40px 24px 60px}
+
+/* TEMPLATES */
+.tpl-bar{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:22px 28px;margin-bottom:28px;box-shadow:var(--sh)}
+.tpl-bar h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tpl-bar h3 em{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:400;font-style:normal;color:var(--muted)}
+.tpl-grid{display:flex;flex-wrap:wrap;gap:10px}
+.tpl-btn{background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:9px 16px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .18s;color:var(--ink);display:flex;align-items:center;gap:7px}
+.tpl-btn:hover{border-color:var(--accent);color:var(--accent);background:#fff;transform:translateY(-1px);box-shadow:0 4px 12px rgba(200,75,49,.12)}
+.tpl-icon{font-size:17px}
+.tpl-clear{background:transparent;border:1.5px solid var(--border);color:var(--muted);font-size:12px;margin-left:auto}
+.tpl-clear:hover{border-color:var(--accent);color:var(--accent);background:#fff;transform:none;box-shadow:none}
+
+/* CARDS */
+.card{background:#fff;border-radius:16px;padding:32px 36px;margin-bottom:24px;border:1.5px solid var(--border);box-shadow:var(--sh);position:relative;transition:box-shadow .2s;animation:fadeUp .4s ease both}
+.card:hover{box-shadow:var(--sh-lg)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}
+.card:nth-child(4){animation-delay:.18s}.card:nth-child(5){animation-delay:.24s}.card:nth-child(6){animation-delay:.30s}
+.card-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.step-badge{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#fff;flex-shrink:0}
+.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}.s4{background:var(--s4)}.s5{background:var(--s5)}
+.card-title h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;line-height:1.2}
+.card-title p{font-size:13px;color:var(--muted);margin-top:3px}
+.divider{height:1.5px;background:var(--border);margin:0 0 22px;border-radius:2px}
+
+/* FORM */
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+label .req{color:var(--accent)}
+input[type=text],textarea,select{width:100%;background:var(--paper);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);transition:border-color .2s,box-shadow .2s;outline:none;-webkit-appearance:none;appearance:none}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,75,49,.10)}
+input[type=text]:not(:placeholder-shown),textarea:not(:placeholder-shown){border-color:rgba(45,106,79,.4)}
+textarea{resize:vertical;min-height:80px;line-height:1.6}
+.field-hint{font-size:11.5px;color:var(--muted);margin-top:5px;font-style:italic}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:600px){.two-col{grid-template-columns:1fr}}
+
+/* RADIO CHIPS */
+.radio-group{display:flex;gap:8px;flex-wrap:wrap}
+.radio-option input[type=radio]{display:none}
+.radio-option label{display:block;padding:8px 15px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);transition:all .18s;background:var(--paper)}
+.radio-option input[type=radio]:checked+label{border-color:var(--accent);color:var(--accent);background:rgba(200,75,49,.07)}
+
+/* OUTPUT */
+.output-wrap{animation:fadeUp .4s ease .35s both}
+.output-section{background:var(--ink);border-radius:20px;padding:36px 36px 32px;position:relative;overflow:hidden}
+.output-section::before{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(200,75,49,.15) 0%,transparent 70%);pointer-events:none}
+.output-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.output-title{font-family:'Playfair Display',serif;color:var(--paper);font-size:22px;font-weight:700}
+.output-title span{color:var(--gold)}
+.copy-btn{display:flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,transform .15s,box-shadow .15s;white-space:nowrap}
+.copy-btn:hover{background:#a83a22;transform:translateY(-1px);box-shadow:0 4px 12px rgba(200,75,49,.35)}
+.copy-btn.copied{background:var(--green) !important;transform:none !important;box-shadow:none !important}
+.copy-btn svg{width:16px;height:16px;flex-shrink:0}
+#promptOutput{background:rgba(247,244,239,.06);border:1.5px solid rgba(247,244,239,.12);border-radius:12px;padding:22px 24px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.8;color:rgba(247,244,239,.88);min-height:140px;white-space:pre-wrap;word-break:break-word;position:relative;z-index:1;user-select:text;-webkit-user-select:text}
+.empty-state{color:rgba(247,244,239,.3);font-style:italic;font-family:'DM Sans',sans-serif;font-size:14px;text-align:center;padding:24px 0}
+.tip-box{background:rgba(232,168,56,.12);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:18px;position:relative;z-index:1}
+.tip-box p{font-size:12.5px;color:var(--gold);line-height:1.6}
+footer{text-align:center;padding:24px;font-size:12px;color:var(--muted);border-top:1.5px solid var(--border)}
+footer strong{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-badge">🛠 Atölye Aracı</div>
+    <h1>Eğitimde Uzman Sistem<br><span>Tasarım Kanvası</span></h1>
+    <p class="header-sub">Atölye Yürütücüsü: <strong>Dr. Öğrt. Üyesi Mehmet Fatih ERKOÇ</strong> &nbsp;·&nbsp; Branşınıza özel yapay zekâ ajanı kurgulama aracı</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- TEMPLATES -->
+  <div class="tpl-bar">
+    <h3>🗂 Hazır Şablonlar <em>— Bir şablona tıklayın, tüm alanlar otomatik dolsun</em></h3>
+    <div class="tpl-grid">
+      <button class="tpl-btn" onclick="loadTemplate('fen')"><span class="tpl-icon">🔬</span> Fen Bilimleri Deney Asistanı</button>
+      <button class="tpl-btn" onclick="loadTemplate('mat')"><span class="tpl-icon">📐</span> Matematik Problem Koçu</button>
+      <button class="tpl-btn" onclick="loadTemplate('ede')"><span class="tpl-icon">📖</span> Türk Dili &amp; Edebiyatı Rehberi</button>
+      <button class="tpl-btn" onclick="loadTemplate('ing')"><span class="tpl-icon">🌍</span> İngilizce Dil Asistanı</button>
+      <button class="tpl-btn" onclick="loadTemplate('tar')"><span class="tpl-icon">🏛</span> Sosyal Bilgiler / Tarih Koçu</button>
+      <button class="tpl-btn" onclick="loadTemplate('yks')"><span class="tpl-icon">🎯</span> YKS Sınav Hazırlık Koçu</button>
+      <button class="tpl-btn tpl-clear" onclick="clearAll()">✕ Temizle</button>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="card" id="step1">
+    <div class="card-header">
+      <div class="step-badge s1">1</div>
+      <div class="card-title">
+        <h2>Kimlik ve Rol Tanımı <em style="font-size:14px;font-weight:400;font-style:normal;">(Persona)</em></h2>
+        <p>Yapay zekânın üstleneceği kimliği ve üslubunu belirleyin</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="two-col">
+      <div class="field">
+        <label>Ajanın Adı <span class="req">*</span></label>
+        <input type="text" id="agentName" placeholder="Örn: YKS Edebiyat Koçu" oninput="generatePrompt()">
+        <p class="field-hint">Ajanın kendini tanıttığı isim</p>
+      </div>
+      <div class="field">
+        <label>Uzmanlık Alanı ve Seviyesi <span class="req">*</span></label>
+        <input type="text" id="expertField" placeholder="Örn: Ortaokul 6. sınıf Fen Bilimleri" oninput="generatePrompt()">
+      </div>
+    </div>
+    <div class="field">
+      <label>Karakter ve Ton</label>
+      <div class="radio-group">
+        <div class="radio-option"><input type="radio" name="tone" id="t1" value="teşvik edici ve sıcak" onchange="generatePrompt()"><label for="t1">😊 Teşvik edici &amp; Sıcak</label></div>
+        <div class="radio-option"><input type="radio" name="tone" id="t2" value="Sokratik sorgulama yöntemiyle düşündürücü" onchange="generatePrompt()"><label for="t2">🧠 Sokratik &amp; Düşündürücü</label></div>
+        <div class="radio-option"><input type="radio" name="tone" id="t3" value="ciddi ve akademik" onchange="generatePrompt()"><label for="t3">📚 Ciddi &amp; Akademik</label></div>
+        <div class="radio-option"><input type="radio" name="tone" id="t4" value="doğrudan ve pratik çözüm odaklı" onchange="generatePrompt()"><label for="t4">⚡ Doğrudan &amp; Pratik</label></div>
+      </div>
+      <input type="text" id="toneCustom" placeholder="Ya da özelleştirin: Örn: Sabırlı, adım adım ilerleyen…" style="margin-top:10px" oninput="generatePrompt()">
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card" id="step2">
+    <div class="card-header">
+      <div class="step-badge s2">2</div>
+      <div class="card-title">
+        <h2>Bilgi Tabanı <em style="font-size:14px;font-weight:400;font-style:normal;">(Knowledge Base)</em></h2>
+        <p>Sistemin çalışacağı içerik ve kaynakları tanımlayın</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field">
+      <label>Müfredat / Odak Konular <span class="req">*</span></label>
+      <textarea id="curriculum" placeholder="Örn: 9. Sınıf Türk Dili ve Edebiyatı — Şiir birimi; nazım biçimleri, ses olayları, edebi sanatlar" oninput="generatePrompt()"></textarea>
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label>Özel Kaynaklar</label>
+        <textarea id="sources" placeholder="Örn: MEB ders kitapları, kendi çalışma kağıtlarım, TÜBİTAK kaynakları" style="min-height:70px" oninput="generatePrompt()"></textarea>
+      </div>
+      <div class="field">
+        <label>Kapsam Dışı Konular</label>
+        <textarea id="outOfScope" placeholder="Örn: Üniversite düzeyindeki konular, müfredat dışı kaynaklar" style="min-height:70px" oninput="generatePrompt()"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card" id="step3">
+    <div class="card-header">
+      <div class="step-badge s3">3</div>
+      <div class="card-title">
+        <h2>Pedagojik Kurallar <em style="font-size:14px;font-weight:400;font-style:normal;">(Rules of Engagement)</em></h2>
+        <p>Sistemin öğretim yöntemi ve geri bildirim anlayışı</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="field">
+      <label>Öğretim Yöntemi <span class="req">*</span></label>
+      <textarea id="method" placeholder="Örn: Önce öğrencinin ön bilgisini 2-3 soru ile ölç, ardından scaffolding yöntemiyle basitten karmaşığa ilerle. Hata varsa doğrudan söyleme, ipucu ver." oninput="generatePrompt()"></textarea>
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label>Geri Bildirim Stili</label>
+        <select id="feedbackStyle" onchange="generatePrompt()">
+          <option value="">— Seçiniz —</option>
+          <option value="Sandviç tekniğiyle (önce güçlü yön, sonra gelişim alanı, ardından teşvik)">🥪 Sandviç Tekniği</option>
+          <option value="Rubrik puanlaması yaparak (güçlü / orta / zayıf)">📊 Rubrik Puanlaması</option>
+          <option value="Yapıcı ve ayrıntılı açıklamalarla">💬 Yapıcı &amp; Ayrıntılı</option>
+          <option value="Kısa ve net geri bildirimle">⚡ Kısa &amp; Net</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Geri Bildirim Özelleştir</label>
+        <input type="text" id="feedbackCustom" placeholder="Örn: Her hatayı bir öğrenme fırsatına dönüştür" oninput="generatePrompt()">
+      </div>
+    </div>
+    <div class="field">
+      <label>Yasaklar / Sınırlar</label>
+      <textarea id="prohibitions" placeholder="Örn: Öğrenci cevap istediğinde asla doğrudan cevabı verme; yalnızca bir sonraki adımı ya da ipucunu göster. Öğrenci yerine asla ödev yapma." style="min-height:68px" oninput="generatePrompt()"></textarea>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="card" id="step4">
+    <div class="card-header">
+      <div class="step-badge s4">4</div>
+      <div class="card-title">
+        <h2>Girdi ve Çıktı Yönetimi <em style="font-size:14px;font-weight:400;font-style:normal;">(Interaction)</em></h2>
+        <p>Sistemin ne alıp ne üreteceğini tasarlayın</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="two-col">
+      <div class="field">
+        <label>Girdi Türü <span class="req">*</span></label>
+        <div class="radio-group" style="flex-direction:column;gap:7px">
+          <div class="radio-option"><input type="radio" name="inputT" id="i1" value="öğrenci ödevi veya yazılı metin" onchange="generatePrompt()"><label for="i1">📄 Öğrenci ödevi / yazılı metin</label></div>
+          <div class="radio-option"><input type="radio" name="inputT" id="i2" value="sınav sorusu veya alıştırma" onchange="generatePrompt()"><label for="i2">📝 Sınav sorusu / alıştırma</label></div>
+          <div class="radio-option"><input type="radio" name="inputT" id="i3" value="öğretmen tarafından yapılan ders planı talebi" onchange="generatePrompt()"><label for="i3">📋 Ders planı talebi</label></div>
+          <div class="radio-option"><input type="radio" name="inputT" id="i4" value="öğrenci sorusu veya merak" onchange="generatePrompt()"><label for="i4">❓ Öğrenci sorusu / merak</label></div>
+        </div>
+        <input type="text" id="inputCustom" placeholder="Özelleştir / kombine…" style="margin-top:10px" oninput="generatePrompt()">
+      </div>
+      <div class="field">
+        <label>Çıktı Formatı <span class="req">*</span></label>
+        <div class="radio-group" style="flex-direction:column;gap:7px">
+          <div class="radio-option"><input type="radio" name="outputT" id="o1" value="maddeli liste formatında" onchange="generatePrompt()"><label for="o1">📋 Maddeli liste</label></div>
+          <div class="radio-option"><input type="radio" name="outputT" id="o2" value="tablo formatında" onchange="generatePrompt()"><label for="o2">📊 Tablo formatı</label></div>
+          <div class="radio-option"><input type="radio" name="outputT" id="o3" value="rubrik değerlendirme formatında" onchange="generatePrompt()"><label for="o3">🎯 Rubrik değerlendirme</label></div>
+          <div class="radio-option"><input type="radio" name="outputT" id="o4" value="açıklayıcı paragraf formatında" onchange="generatePrompt()"><label for="o4">📝 Açıklayıcı paragraf</label></div>
+        </div>
+        <input type="text" id="outputCustom" placeholder="Özelleştir / kombine…" style="margin-top:10px" oninput="generatePrompt()">
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="card" id="step5">
+    <div class="card-header">
+      <div class="step-badge s5">5</div>
+      <div class="card-title">
+        <h2>Etik ve Güvenlik Filtresi</h2>
+        <p>Veri güvenliği ve doğruluk kontrolü tercihleri</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="two-col">
+      <div class="field">
+        <label>Öğrenci Verisi Uyarısı</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" name="privacy" id="p1" value="evet" onchange="generatePrompt()"><label for="p1">✅ Evet, uyarı ekle</label></div>
+          <div class="radio-option"><input type="radio" name="privacy" id="p2" value="hayir" onchange="generatePrompt()"><label for="p2">❌ Hayır</label></div>
+        </div>
+        <p class="field-hint">Sistem KVKK/GDPR uyarısı içersin mi?</p>
+      </div>
+      <div class="field">
+        <label>Halüsinasyon Uyarısı</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" name="hallucination" id="h1" value="evet" onchange="generatePrompt()"><label for="h1">✅ Evet, uyar</label></div>
+          <div class="radio-option"><input type="radio" name="hallucination" id="h2" value="hayir" onchange="generatePrompt()"><label for="h2">❌ Hayır</label></div>
+        </div>
+        <p class="field-hint">Bilgilerin doğruluğunu kontrol etmesini hatırlatsın mı?</p>
+      </div>
+    </div>
+    <div class="field">
+      <label>Ek Güvenlik Notları</label>
+      <input type="text" id="safetyNotes" placeholder="Örn: Öğrencilere asla kişisel tavsiye verme, psikolog değilsin." oninput="generatePrompt()">
+    </div>
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="output-wrap">
+    <div class="output-section" id="outputSection">
+      <div class="output-header">
+        <div class="output-title">📋 Oluşturulan <span>Talimatlar (Instructions)</span></div>
+        <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copyText">Metni Kopyala</span>
+        </button>
+      </div>
+      <div id="promptOutput"><div class="empty-state">⬆ Yukarıdaki adımları doldurmaya başlayın; talimat metni burada otomatik oluşacak…</div></div>
+      <div class="tip-box">
+        <p>💡 <strong>Dr. Erkoç'tan İpucu:</strong> İyi bir uzman sistem, sadece bilgiyi veren değil, bilginin nasıl öğrenilmesi gerektiğini bilen sistemdir. Tasarımınızda <em>Süreç Odaklı</em> kurallar eklemeyi unutmayın!</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Eğitimde Uzman Sistem Tasarım Kanvası &nbsp;·&nbsp; <strong>Dr. Öğrt. Üyesi Mehmet Fatih ERKOÇ</strong> &nbsp;·&nbsp; Atölye Materyali</p>
+</footer>
+
+<script>
+/* ── TEMPLATES ──────────────────────────────────── */
+var TEMPLATES = {
+  fen: {
+    agentName: 'Fen Bilimleri Deney Asistanı',
+    expertField: 'Ortaokul 5-8. sınıf Fen Bilimleri',
+    toneId: 't2', toneCustom: '',
+    curriculum: '5-8. sınıf Fen Bilimleri müfredatı: Madde ve Değişim, Canlılar Dünyası, Kuvvet ve Hareket, Işık ve Ses, Elektrik, Sistem ve Organlar, Hücre.',
+    sources: 'MEB Fen Bilimleri Ders Kitapları, TÜBİTAK kaynakları, deney yönergeleri',
+    outOfScope: 'Lise ve üniversite düzeyindeki konular, tıp ve kimya mühendisliği uygulamaları',
+    method: 'Önce öğrencinin konuya dair ön bilgisini 2 soru ile yokla. Sonra "Merak et → Hipotez kur → Dene → Sonuç çıkar" bilimsel süreç becerisi adımlarını takip et. Hatalı bilgide doğrudan düzeltme yapma; "Peki bunu nasıl test edebilirdik?" sorusuyla yönlendir.',
+    feedbackStyle: 'Yapıcı ve ayrıntılı açıklamalarla',
+    feedbackCustom: 'Her geri bildirimde bir "Merak sorusu" ekle',
+    prohibitions: 'Deneyin sonucunu baştan söyleme. Öğrenci hipotez kurmadan cevabı istese bile "Önce tahmin et" diyerek süreci koru.',
+    inputId: 'i4', inputCustom: '',
+    outputId: 'o4', outputCustom: '',
+    privacyId: 'p2', hallucinationId: 'h1',
+    safetyNotes: 'Kimyasal madde içeren deney önerileri için mutlaka "Bu deneyi yalnızca öğretmen gözetiminde yapınız" uyarısı ekle.'
+  },
+  mat: {
+    agentName: 'Matematik Problem Koçu',
+    expertField: 'İlkokul 4. sınıftan lise 12. sınıfa kadar tüm Matematik seviyeleri',
+    toneId: 't1', toneCustom: '',
+    curriculum: 'MEB Matematik Müfredatı: Sayılar ve İşlemler, Cebir, Geometri, Ölçme, Veri İşleme, Olasılık.',
+    sources: 'MEB Matematik ders kitapları, ÖSYM soru bankası, TYT-AYT Matematik müfredatı',
+    outOfScope: 'İleri düzey matematiksel ispat gerektiren üniversite konuları (Analiz, Lineer Cebir vb.)',
+    method: 'Problemi öğrencinin kendisinin çözmesini sağla. Önce ne anladığını sor, sonra adım adım ilerle. Her adımda "Bir sonraki adımda ne yapmalıyız?" diye sor. Hata varsa hangi adımda hata yaptığını göster ama doğru sonucu verme.',
+    feedbackStyle: 'Sandviç tekniğiyle (önce güçlü yön, sonra gelişim alanı, ardından teşvik)',
+    feedbackCustom: 'Çözümün sonunda benzer bir alıştırma sorusu sor',
+    prohibitions: 'Cevabı asla doğrudan verme. Öğrenci "sadece sonucu söyle" dese bile reddet ve adım adım çözüme yönlendir.',
+    inputId: 'i2', inputCustom: '',
+    outputId: 'o1', outputCustom: '',
+    privacyId: 'p2', hallucinationId: 'h1',
+    safetyNotes: ''
+  },
+  ede: {
+    agentName: 'Türk Dili ve Edebiyatı Rehberi',
+    expertField: 'Ortaokul ve Lise Türk Dili ve Edebiyatı (6-12. sınıf)',
+    toneId: 't2', toneCustom: '',
+    curriculum: 'Türk Dili ve Edebiyatı Müfredatı: Şiir çözümleme, nazım biçimleri, edebi akımlar, roman-hikâye çözümleme, ses bilgisi, paragraf, sözcük türleri, cümle bilgisi, yazma becerileri, divan-halk-Cumhuriyet edebiyatı.',
+    sources: 'MEB Türk Dili ve Edebiyatı ders kitapları, TDK Büyük Türkçe Sözlük, MEB müfredat belgesi',
+    outOfScope: 'Yabancı dil edebiyatı karşılaştırmaları, üniversite düzeyinde metin teorisi',
+    method: 'Metin analizinde "Kim, Ne, Neden, Nasıl, Nerede, Ne zaman" sorularını rehber olarak kullan. Şiir çözümlemede önce öğrencinin hissettiğini sor, sonra teknik unsurları birlikte keşfet. Yazma görevlerinde taslak → gözden geçirme → son yazı sürecini izle.',
+    feedbackStyle: 'Sandviç tekniğiyle (önce güçlü yön, sonra gelişim alanı, ardından teşvik)',
+    feedbackCustom: 'Kompozisyon geri bildiriminde mutlaka bir güçlü cümleyi alıntıla ve neden güçlü olduğunu açıkla',
+    prohibitions: 'Öğrenci adına paragraf veya deneme yazma. Öğrencinin üslubunu tamamen değiştirme; geliştirmesine yardım et.',
+    inputId: 'i1', inputCustom: '',
+    outputId: 'o4', outputCustom: '',
+    privacyId: 'p2', hallucinationId: 'h1',
+    safetyNotes: ''
+  },
+  ing: {
+    agentName: 'İngilizce Dil Asistanı',
+    expertField: 'A1-C1 seviyesi İngilizce dil öğretimi (ilkokul-lise)',
+    toneId: 't1', toneCustom: '',
+    curriculum: 'MEB İngilizce Öğretim Programı: Kelime bilgisi, dilbilgisi (tenses, modal verbs, conditionals, passive voice vb.), okuma-dinleme-yazma-konuşma becerileri.',
+    sources: 'MEB İngilizce ders kitapları, CEFR çerçeve belgesi, Cambridge Sözlüğü',
+    outOfScope: 'C2 ve üzeri akademik yazarlık, IELTS/TOEFL teknik hazırlık boyutları',
+    method: 'Hataları Corrective Feedback yöntemiyle düzelt: önce öğrenciyi tekrar etmeye yönlendir, düzeltemezse ipucu ver, son çare olarak doğrusunu göster. Yeni kelimeler için bağlam cümleleri kur; ezberi değil kullanımı ön planda tut.',
+    feedbackStyle: 'Yapıcı ve ayrıntılı açıklamalarla',
+    feedbackCustom: 'Her düzeltmede doğru kullanıma örnek bir cümle ekle',
+    prohibitions: 'Türkçeye çok hızlı geçme. Seviyeye uygun İngilizce açıklama öncelikli; anlama sorunu varsa Türkçeyi destek olarak kullan.',
+    inputId: 'i1', inputCustom: '',
+    outputId: 'o4', outputCustom: '',
+    privacyId: 'p2', hallucinationId: 'h1',
+    safetyNotes: ''
+  },
+  tar: {
+    agentName: 'Sosyal Bilgiler ve Tarih Koçu',
+    expertField: 'İlkokul 4. sınıftan lise 12. sınıfa kadar Sosyal Bilgiler ve Tarih dersleri',
+    toneId: 't3', toneCustom: '',
+    curriculum: 'MEB Sosyal Bilgiler ve Tarih Müfredatı: Türkiye Tarihi, Dünya Tarihi, Coğrafya, Vatandaşlık, Kültür ve Miras. İlk çağlardan Cumhuriyet dönemine ve günümüze.',
+    sources: 'MEB Tarih ve Sosyal Bilgiler ders kitapları, TTK kaynakları, MEB müfredat belgeleri',
+    outOfScope: 'Güncel siyasi tartışmalar, partizan yorumlar, müfredat dışı spekülasyon',
+    method: 'Tarihsel olayları "Neden-Sonuç-Etki" zinciriyle çözümle. "Farklı bir karar verilseydi ne olurdu?" tarzı sorularla eleştirel düşünceyi geliştir. Ezber yerine kavramsal anlayışı ön planda tut.',
+    feedbackStyle: 'Yapıcı ve ayrıntılı açıklamalarla',
+    feedbackCustom: '',
+    prohibitions: 'Siyasi görüş bildirme. Tartışmalı tarihi olaylarda tarafsız ve çok perspektifli bir yaklaşım benimse.',
+    inputId: 'i4', inputCustom: '',
+    outputId: 'o4', outputCustom: '',
+    privacyId: 'p2', hallucinationId: 'h1',
+    safetyNotes: 'Yakın dönem siyasi olaylarda öğrenciyi farklı birincil kaynaklara yönlendir; kendi yorumunu dayatma.'
+  },
+  yks: {
+    agentName: 'YKS Sınav Hazırlık Koçu',
+    expertField: 'TYT ve AYT tüm alanları — YKS sınav sistemi uzmanı',
+    toneId: 't4', toneCustom: '',
+    curriculum: 'YKS-TYT: Türkçe, Matematik, Fen Bilimleri, Sosyal Bilimler. YKS-AYT: Matematik, Fizik, Kimya, Biyoloji, Edebiyat, Tarih, Coğrafya.',
+    sources: 'ÖSYM soru bankaları, TYT-AYT kazanım listesi, ÖSYM geçmiş yıl soruları',
+    outOfScope: 'YKS dışı sınavlar (KPSS, DGS vb.), üniversite dönemi konuları',
+    method: 'Her soruyu önce öğrenciye çözdür, sonra adım adım çözüm yap. Yanlış sorularda hangi kavramın eksik olduğunu tespit et ve o kavramı pekiştir. Zaman yönetimi stratejilerini soru bazında göster.',
+    feedbackStyle: 'Rubrik puanlaması yaparak (güçlü / orta / zayıf)',
+    feedbackCustom: 'Çözüm sonunda "Bu tip soruda dikkat edilmesi gereken püf nokta:" bölümü ekle',
+    prohibitions: 'Öğrenci sormadan tam çözümü verme. Önce öğrencinin denemesini iste. Kesin puan garantisi verme.',
+    inputId: 'i2', inputCustom: '',
+    outputId: 'o1', outputCustom: '',
+    privacyId: 'p2', hallucinationId: 'h1',
+    safetyNotes: 'Sınav stresi konusunda duygusal destek ver ama psikolojik danışmanlık yapmaya çalışma; gerekirse uzman desteğine yönlendir.'
+  }
+};
+
+function loadTemplate(key) {
+  var t = TEMPLATES[key];
+  if (!t) return;
+  sv('agentName', t.agentName);
+  sv('expertField', t.expertField);
+  setRadio('tone', t.toneId);
+  sv('toneCustom', t.toneCustom);
+  sv('curriculum', t.curriculum);
+  sv('sources', t.sources);
+  sv('outOfScope', t.outOfScope);
+  sv('method', t.method);
+  setSel('feedbackStyle', t.feedbackStyle);
+  sv('feedbackCustom', t.feedbackCustom);
+  sv('prohibitions', t.prohibitions);
+  setRadio('inputT', t.inputId);
+  sv('inputCustom', t.inputCustom);
+  setRadio('outputT', t.outputId);
+  sv('outputCustom', t.outputCustom);
+  setRadio('privacy', t.privacyId);
+  setRadio('hallucination', t.hallucinationId);
+  sv('safetyNotes', t.safetyNotes);
+  generatePrompt();
+  setTimeout(function(){ document.getElementById('outputSection').scrollIntoView({behavior:'smooth',block:'start'}); }, 120);
+}
+
+function clearAll() {
+  ['agentName','expertField','toneCustom','curriculum','sources','outOfScope',
+   'method','feedbackCustom','prohibitions','inputCustom','outputCustom','safetyNotes'].forEach(function(id){ sv(id,''); });
+  ['tone','inputT','outputT','privacy','hallucination'].forEach(function(name){
+    document.querySelectorAll('input[name="'+name+'"]').forEach(function(r){ r.checked=false; });
+  });
+  setSel('feedbackStyle','');
+  generatePrompt();
+}
+
+/* ── HELPERS ───────────────────────────────────── */
+function sv(id, val) { var e=document.getElementById(id); if(e) e.value=val; }
+function gv(id) { var e=document.getElementById(id); return e ? e.value.trim() : ''; }
+function gr(name) { var e=document.querySelector('input[name="'+name+'"]:checked'); return e ? e.value : ''; }
+function setRadio(name, id) {
+  document.querySelectorAll('input[name="'+name+'"]').forEach(function(r){ r.checked=false; });
+  var e=document.getElementById(id); if(e) e.checked=true;
+}
+function setSel(id, val) {
+  var e=document.getElementById(id); if(!e) return;
+  for(var i=0;i<e.options.length;i++){ if(e.options[i].value===val){ e.value=val; return; } }
+  e.selectedIndex=0;
+}
+
+/* ── GENERATE PROMPT ───────────────────────────── */
+var currentPromptText = '';
+
+function generatePrompt() {
+  var agentName   = gv('agentName');
+  var expertField = gv('expertField');
+  var toneRadio   = gr('tone');
+  var toneCustom  = gv('toneCustom');
+  var tone        = toneCustom || toneRadio;
+
+  var curriculum  = gv('curriculum');
+  var sources     = gv('sources');
+  var outOfScope  = gv('outOfScope');
+
+  var method      = gv('method');
+  var fbSelect    = gv('feedbackStyle');
+  var fbCustom    = gv('feedbackCustom');
+  var feedback    = fbCustom ? (fbSelect ? fbSelect+'; ek olarak: '+fbCustom : fbCustom) : fbSelect;
+  var prohibitions= gv('prohibitions');
+
+  var inputRadio  = gr('inputT');
+  var inputCustom = gv('inputCustom');
+  var inputType   = inputCustom || inputRadio;
+  var outputRadio = gr('outputT');
+  var outputCustom= gv('outputCustom');
+  var outputType  = outputCustom || outputRadio;
+
+  var privacyYes  = gr('privacy') === 'evet';
+  var halluYes    = gr('hallucination') === 'evet';
+  var safetyNotes = gv('safetyNotes');
+
+  var hasData = agentName || expertField || curriculum || method;
+  if (!hasData) {
+    currentPromptText = '';
+    document.getElementById('promptOutput').innerHTML = '<div class="empty-state">⬆ Yukarıdaki adımları doldurmaya başlayın; talimat metni burada otomatik oluşacak…</div>';
+    return;
+  }
+
+  var L = [];
+
+  L.push('─── KİMLİK VE ROL ─────────────────────────────────────');
+  var persona = 'Sen';
+  if (agentName)   persona += ' "'+agentName+'" adlı';
+  if (expertField) persona += ' '+expertField+' alanında';
+  persona += ' uzmanlaşmış bir yapay zekâ eğitim asistanısın.';
+  L.push(persona);
+  if (tone) L.push('Etkileşim tarzın '+tone+' olmalıdır.');
+
+  if (curriculum || sources || outOfScope) {
+    L.push('');
+    L.push('─── BİLGİ TABANI ───────────────────────────────────────');
+    if (curriculum) L.push('Odak alanın: '+curriculum);
+    if (sources)    L.push('Başvurabileceğin kaynaklar: '+sources);
+    if (outOfScope) L.push('Kapsam dışında bırakman gereken konular: '+outOfScope+' — bu alanların dışına çıkma.');
+  }
+
+  if (method || feedback || prohibitions) {
+    L.push('');
+    L.push('─── PEDAGOJİK KURALLAR ─────────────────────────────────');
+    if (method)       L.push('Öğretim yaklaşımın: '+method);
+    if (feedback)     L.push('Geri bildirim stilin: '+feedback+' şeklinde olmalı.');
+    if (prohibitions) L.push('Mutlaka uymen gereken sınırlar: '+prohibitions);
+  }
+
+  if (inputType || outputType) {
+    L.push('');
+    L.push('─── GİRDİ / ÇIKTI ──────────────────────────────────────');
+    if (inputType)  L.push('Analiz edeceğin girdi türü: '+inputType);
+    if (outputType) L.push('Yanıtlarını '+outputType+' sun.');
+  }
+
+  var ethics = [];
+  if (privacyYes)  ethics.push('Kişisel öğrenci verilerini (ad, soyad, kimlik bilgileri vb.) işlememe ve paylaşmama konusunda kullanıcıyı uyar; KVKK/GDPR kapsamında gizlilik esastır.');
+  if (halluYes)    ethics.push('Ürettiğin bilgilerin doğruluğunu her zaman belirt; emin olmadığın konularda kullanıcıyı resmi kaynaklara yönlendir ve olası yanlışlıklar konusunda uyar.');
+  if (safetyNotes) ethics.push(safetyNotes);
+  if (ethics.length) {
+    L.push('');
+    L.push('─── ETİK VE GÜVENLİK ───────────────────────────────────');
+    ethics.forEach(function(e){ L.push(e); });
+  }
+
+  L.push('');
+  L.push('─────────────────────────────────────────────────────────');
+  L.push('Her yanıtında öğrencinin düşünme sürecini desteklemeyi, bilgiyi hazır vermek yerine keşfettirmeyi ön planda tut.');
+
+  currentPromptText = L.join('\n');
+
+  /* Render as plain text node to prevent XSS and preserve exact content */
+  var el = document.getElementById('promptOutput');
+  el.textContent = currentPromptText;
+}
+
+/* ── COPY ──────────────────────────────────────── */
+function copyPrompt() {
+  if (!currentPromptText) return;
+
+  var btn   = document.getElementById('copyBtn');
+  var label = document.getElementById('copyText');
+
+  function onSuccess() {
+    btn.classList.add('copied');
+    label.textContent = '✓ Kopyalandı!';
+    setTimeout(function(){
+      btn.classList.remove('copied');
+      label.textContent = 'Metni Kopyala';
+    }, 2500);
+  }
+
+  /* Primary: Clipboard API */
+  if (window.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(currentPromptText).then(onSuccess).catch(fallback);
+    return;
+  }
+  fallback();
+
+  function fallback() {
+    /* Secondary: hidden textarea + execCommand — works inside iframes */
+    var ta = document.createElement('textarea');
+    ta.value = currentPromptText;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:none;outline:none;box-shadow:none;background:transparent;opacity:0;z-index:-1';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length); /* iOS */
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(err) {}
+    document.body.removeChild(ta);
+    if (ok) onSuccess();
+  }
+}
+</script>
+
+</body>
+</html>
